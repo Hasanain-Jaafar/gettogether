@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient, getUser } from "@/lib/supabase/server";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
+import { SingleVideoPlayback } from "@/components/feed/single-video-playback";
+import { FullscreenRotation } from "@/components/feed/fullscreen-rotation";
 
 export default async function DashboardLayout({
   children,
@@ -25,6 +27,8 @@ export default async function DashboardLayout({
   return (
     <DashboardShell user={user} profile={profile ?? null}>
       {children}
+      <SingleVideoPlayback />
+      <FullscreenRotation />
     </DashboardShell>
   );
 }

@@ -5,6 +5,11 @@ export type VideoEmbed =
   | { kind: "direct"; src: string }
   | { kind: "link"; href: string };
 
+// enablejsapi lets SingleVideoPlayback hear when the player starts and pause it.
+function youtubeEmbedSrc(id: string): string {
+  return `https://www.youtube.com/embed/${id}?enablejsapi=1`;
+}
+
 export function getVideoEmbed(rawUrl: string): VideoEmbed | null {
   let url: URL;
   try {
@@ -18,15 +23,15 @@ export function getVideoEmbed(rawUrl: string): VideoEmbed | null {
   // YouTube
   if (host === "youtu.be") {
     const id = url.pathname.slice(1).split("/")[0];
-    if (id) return { kind: "youtube", embedSrc: `https://www.youtube.com/embed/${id}`, isShorts: false };
+    if (id) return { kind: "youtube", embedSrc: youtubeEmbedSrc(id), isShorts: false };
   }
   if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
     const v = url.searchParams.get("v");
-    if (v) return { kind: "youtube", embedSrc: `https://www.youtube.com/embed/${v}`, isShorts: false };
+    if (v) return { kind: "youtube", embedSrc: youtubeEmbedSrc(v), isShorts: false };
     const shortsMatch = url.pathname.match(/^\/shorts\/([^/?#]+)/);
-    if (shortsMatch) return { kind: "youtube", embedSrc: `https://www.youtube.com/embed/${shortsMatch[1]}`, isShorts: true };
+    if (shortsMatch) return { kind: "youtube", embedSrc: youtubeEmbedSrc(shortsMatch[1]), isShorts: true };
     const embedMatch = url.pathname.match(/^\/embed\/([^/?#]+)/);
-    if (embedMatch) return { kind: "youtube", embedSrc: `https://www.youtube.com/embed/${embedMatch[1]}`, isShorts: false };
+    if (embedMatch) return { kind: "youtube", embedSrc: youtubeEmbedSrc(embedMatch[1]), isShorts: false };
   }
 
   // TikTok
